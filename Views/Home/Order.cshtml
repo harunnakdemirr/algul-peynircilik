@@ -1,0 +1,61 @@
+@model AlgulPeynircilik.Models.OrderInquiry
+@{
+    ViewData["Title"] = "Sipariş ve Kahvaltı Paketi Talebi";
+}
+
+<h1 class="h3 fw-bold mb-2">Sipariş / Ürün Talep Formu</h1>
+<p class="text-muted mb-4">
+    İstediğiniz peynir, şarküteri, tereyağı veya yumurta çeşitlerini yazarak ön sipariş veya gel-al talebi bırakabilirsiniz.
+</p>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+
+<div class="row">
+    <div class="col-12 col-lg-8">
+        <form asp-action="Order" method="post" class="card p-4 shadow-sm">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="CustomerName" class="form-label fw-semibold">Ad Soyad *</label>
+                <input asp-for="CustomerName" class="form-control" placeholder="Örn: Ahmet Yılmaz" />
+                <span asp-validation-for="CustomerName" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Phone" class="form-label fw-semibold">Telefon Numarası *</label>
+                <input asp-for="Phone" class="form-control" placeholder="Örn: 0555 123 45 67" />
+                <span asp-validation-for="Phone" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DeliveryType" class="form-label fw-semibold">Teslimat Şekli *</label>
+                <select asp-for="DeliveryType" class="form-select">
+                    <option value="Dükkandan Teslim (Gel-Al)">Dükkandan Teslim (Gel-Al)</option>
+                    <option value="Yakın Çevre Paket / Kurye">Yakın Çevre Paket / Kurye</option>
+                    <option value="Kahvaltı / Toplu Sipariş Talebi">Kahvaltı / Toplu Sipariş Talebi</option>
+                </select>
+                <span asp-validation-for="DeliveryType" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RequestedItems" class="form-label fw-semibold">İstenen Ürünler ve Miktarlar *</label>
+                <textarea asp-for="RequestedItems" rows="4" class="form-control"
+                          placeholder="Örn: 1 kg Uğurlu Eski Kaşar, 500 gr Muratbey Lor, 30'lu Çiftlik Yumurtası..."></textarea>
+                <span asp-validation-for="RequestedItems" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Note" class="form-label fw-semibold">Ek Not (İsteğe Bağlı)</label>
+                <input asp-for="Note" class="form-control" placeholder="Örn: Dilimlenmiş olsun, sabah 09:00 civarı alacağım" />
+                <span asp-validation-for="Note" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Talebi Gönder</button>
+        </form>
+    </div>
+</div>

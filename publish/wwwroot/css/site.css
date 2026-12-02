@@ -1,0 +1,199 @@
+:root {
+  --algul-green-dark: #143624;
+  --algul-green: #1e4d34;
+  --algul-green-light: #e5efe8;
+  --algul-green-soft: #cde0d3;
+  --algul-brown-dark: #3b2110;
+  --algul-brown: #6e3f1d;
+  --algul-brown-medium: #854d24;
+  --algul-brown-border: #7c4720;
+  --algul-cream: #f5f2ec;
+}
+
+body {
+  background-color: var(--algul-cream);
+  color: var(--algul-brown-dark);
+}
+
+/* Üst Menü (Koyu yeşil zemin + belirgin kahverengi alt şerit) */
+.navbar {
+  background-color: var(--algul-green-dark) !important;
+  border-bottom: 4px solid var(--algul-brown) !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: #f3f8f4 !important;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover {
+  color: #e6b88a !important;
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* Üst Tanıtım Kutusu (Koyu yeşil + belirgin kahverengi geçiş ve çerçeve) */
+.hero-green-brown {
+  background: linear-gradient(125deg, #153826 0%, #1f4f36 48%, #5e3518 100%);
+  color: #ffffff;
+  border: 3px solid var(--algul-brown-dark) !important;
+}
+
+.hero-green-brown .text-secondary {
+  color: #e6f2ea !important;
+}
+
+.hero-green-brown .btn-outline-dark {
+  color: #ffffff !important;
+  border-color: #e6b88a !important;
+  background-color: rgba(59, 33, 16, 0.45) !important;
+}
+
+.hero-green-brown .btn-outline-dark:hover {
+  background-color: var(--algul-brown-dark) !important;
+  color: #ffffff !important;
+}
+
+/* Ürün ve Kategori Kartları (Kalın ve belirgin kahverengi çerçeve + kahverengi üst bant) */
+.card {
+  border: 2.5px solid var(--algul-brown) !important;
+  border-top: 5px solid var(--algul-brown-dark) !important;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 0.25rem 0.65rem rgba(59, 33, 16, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--algul-brown-dark) !important;
+  box-shadow: 0 0.5rem 1.15rem rgba(59, 33, 16, 0.25) !important;
+}
+
+.card-img-top {
+  border-bottom: 2.5px solid var(--algul-brown);
+}
+
+/* Butonlar ve Rozetler */
+.btn-primary,
+.btn-success {
+  background-color: var(--algul-green) !important;
+  border-color: var(--algul-brown-dark) !important;
+  border-width: 1.5px !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-success:hover {
+  background-color: var(--algul-green-dark) !important;
+  border-color: var(--algul-brown-dark) !important;
+}
+
+.btn-dark {
+  background-color: var(--algul-brown) !important;
+  border-color: var(--algul-brown-dark) !important;
+  border-width: 1.5px !important;
+  color: #ffffff !important;
+}
+
+.btn-dark:hover {
+  background-color: var(--algul-brown-dark) !important;
+}
+
+.btn-outline-dark {
+  color: var(--algul-brown-dark) !important;
+  border-color: var(--algul-brown) !important;
+  border-width: 1.5px !important;
+}
+
+.btn-outline-dark:hover {
+  background-color: var(--algul-brown) !important;
+  color: #ffffff !important;
+}
+
+.btn-outline-primary {
+  color: var(--algul-green) !important;
+  border-color: var(--algul-brown) !important;
+  border-width: 1.5px !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--algul-green) !important;
+  color: #ffffff !important;
+}
+
+.badge.text-bg-secondary {
+  background-color: var(--algul-brown) !important;
+  color: #ffffff !important;
+}
+
+.badge.text-bg-dark {
+  background-color: var(--algul-green-dark) !important;
+  color: #ffffff !important;
+}
+
+/* Besin Değeri Kutusu ve Filtre Alanı (Kahverengi çerçeve vurgulu) */
+.bg-light {
+  background-color: var(--algul-green-light) !important;
+  border: 2px solid var(--algul-brown-border) !important;
+}
+
+form.card.bg-light {
+  border: 2.5px solid var(--algul-brown) !important;
+}
+
+.text-success {
+  color: var(--algul-green-dark) !important;
+}
+
+/* Form ve Tablo Kenarlıkları */
+.form-control,
+.form-select {
+  border: 1.5px solid var(--algul-brown-border);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--algul-brown-dark);
+  box-shadow: 0 0 0 0.2rem rgba(110, 63, 29, 0.22);
+}
+
+.table {
+  border-color: var(--algul-brown-border) !important;
+}
+
+.table thead.table-dark th {
+  background-color: var(--algul-green-dark) !important;
+  border-color: var(--algul-brown-dark) !important;
+  color: #ffffff !important;
+}
+
+/* Alt Bilgi (Footer): Sola hizalı ve kahverengi üst kenarlı */
+footer.footer {
+  background-color: #e9dfd3;
+  border-top: 3px solid var(--algul-brown) !important;
+  color: var(--algul-brown-dark) !important;
+  text-align: left !important;
+  padding: 16px 0;
+  margin-top: 40px;
+}
+
+footer.footer .container {
+  text-align: left !important;
+}
+footer.footer {
+  position: static !important;
+  bottom: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  line-height: normal !important;
+  text-align: left !important;
+}
+
+footer.footer .container {
+  text-align: left !important;
+}

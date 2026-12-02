@@ -1,0 +1,126 @@
+@model IEnumerable<AlgulPeynircilik.Models.Product>
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+    var orders = ViewBag.Orders as List<AlgulPeynircilik.Models.OrderInquiry> ?? new();
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <h1 class="h3 fw-bold m-0">Algül Peynircilik - Yönetim Paneli</h1>
+    <a asp-action="Create" class="btn btn-success">+ Yeni Ürün Ekle</a>
+</div>
+
+@if (TempData["AdminMessage"] != null)
+{
+    <div class="alert alert-info">@TempData["AdminMessage"]</div>
+}
+
+<h2 class="h5 fw-bold mb-3">Ürün Listesi (Fiyat, Stok ve Besin Değerleri)</h2>
+<div class="table-responsive mb-5">
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Ürün</th>
+                <th>Marka</th>
+                <th>Kategori</th>
+                <th>Birim</th>
+                <th>Fiyat</th>
+                <th>100g (Kcal / Prot / Yağ)</th>
+                <th>Stok</th>
+                <th>İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.Name</td>
+                    <td>@item.Brand</td>
+                    <td>@(item.Category?.ParentCategory != null ? $"{item.Category.ParentCategory.Name} -> " : "")@item.Category?.Name</td>
+                    <td>@item.Unit</td>
+                    <td class="fw-bold text-success">@item.Price.ToString("0.##") ₺</td>
+                    <td class="small">@item.Calories kcal | @item.Protein g | @item.Fat g</td>
+                    <td>
+                        @if (item.IsInStock)
+                        {
+                            <span class="badge text-bg-success">Stokta</span>
+                        }
+                        else
+                        {
+                            <span class="badge text-bg-secondary">Yok</span>
+                        }
+                    </td>
+                    <td class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Düzenle</a>
+                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Bu ürünü silmek istediğine emin misin?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h2 class="h5 fw-bold mb-3">Gelen Sipariş / Ürün Talepleri</h2>
+@if (!orders.Any())
+{
+    <div class="alert alert-secondary">Henüz gelen sipariş talebi bulunmuyor.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Müşteri</th>
+                    <th>Telefon</th>
+                    <th>Teslimat</th>
+                    <th>İstenen Ürünler</th>
+                    <th>Durum</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in orders)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">@o.CustomerName</div>
+                            <div class="small text-muted">@o.CreatedAt.ToString("dd.MM.yyyy HH:mm")</div>
+                        </td>
+                        <td>@o.Phone</td>
+                        <td>@o.DeliveryType</td>
+                        <td>
+                            <div>@o.RequestedItems</div>
+                            @if (!string.IsNullOrWhiteSpace(o.Note))
+                            {
+                                <div class="small text-muted">Not: @o.Note</div>
+                            }
+                        </td>
+                        <td>
+                            <form asp-action="UpdateOrderStatus" method="post" class="d-flex gap-1">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@o.Id" />
+                                <select name="status" class="form-select form-select-sm">
+                                    <option value="Bekliyor" selected="@(o.Status == "Bekliyor")">Bekliyor</option>
+                                    <option value="Hazırlanıyor" selected="@(o.Status == "Hazırlanıyor")">Hazırlanıyor</option>
+                                    <option value="Tamamlandı" selected="@(o.Status == "Tamamlandı")">Tamamlandı</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-primary">Kaydet</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form asp-action="DeleteOrder" asp-route-id="@o.Id" method="post"
+                                  onsubmit="return confirm('Bu talebi silmek istediğine emin misin?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Sil</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

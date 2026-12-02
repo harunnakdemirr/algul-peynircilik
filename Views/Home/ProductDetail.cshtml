@@ -1,0 +1,52 @@
+@model AlgulPeynircilik.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="mb-3">
+    <a asp-action="Catalog" asp-route-categoryId="@Model.CategoryId" class="btn btn-outline-secondary btn-sm">
+        &larr; Kategoriye Dön
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+                <span class="badge text-bg-secondary mb-2">@Model.Brand</span>
+                <h1 class="h3 fw-bold mb-1">@Model.Name</h1>
+                <div class="text-muted">
+                    Kategori: @(Model.Category?.ParentCategory != null ? $"{Model.Category.ParentCategory.Name} / " : "")@Model.Category?.Name
+                </div>
+            </div>
+            <div class="text-end">
+                <div class="fs-2 fw-bold text-success">@Model.Price.ToString("0.##") ₺</div>
+                <div class="text-muted small">Birim / Gramaj: @Model.Unit</div>
+                <span class="badge @(Model.IsInStock ? "text-bg-success" : "text-bg-danger") mt-1">
+                    @(Model.IsInStock ? "Stokta Var" : "Stokta Yok")
+                </span>
+            </div>
+        </div>
+
+        <hr />
+
+        <h2 class="h5 fw-bold mb-3">Besin Değerleri Tablosu (100 g için)</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Besin Öğesi</th>
+                        <th>Miktar (100 g)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Enerji (Kalori)</td><td>@Model.Calories kcal</td></tr>
+                    <tr><td>Protein</td><td>@Model.Protein g</td></tr>
+                    <tr><td>Yağ</td><td>@Model.Fat g</td></tr>
+                    <tr><td>Karbonhidrat</td><td>@Model.Carbs g</td></tr>
+                    <tr><td>Tuz</td><td>@Model.Salt g</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
